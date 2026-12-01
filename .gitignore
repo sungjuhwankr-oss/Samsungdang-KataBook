@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.log
+g2-mobile.png

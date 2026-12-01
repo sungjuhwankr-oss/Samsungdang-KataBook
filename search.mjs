@@ -1,0 +1,2 @@
+export const norm=s=>String(s??'').normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/敎/g,'教').replace(/[\s\-\u2010-\u2015]/g,'');
+export function search(rows,q,fields){const tokens=q.trim().split(/\s+/).filter(Boolean).map(norm);const nq=norm(q);return rows.map((r,i)=>({r,i,f:fields(r).map(norm)})).filter(x=>!nq||x.f.some(v=>v.includes(nq))||tokens.every(t=>x.f.some(v=>v.includes(t)))).sort((a,b)=>Number(b.f.includes(nq))-Number(a.f.includes(nq))||a.i-b.i).map(x=>x.r)}

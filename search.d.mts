@@ -1,0 +1,1 @@
+export function norm(s:unknown):string; export function search<T>(rows:T[],q:string,fields:(row:T)=>string[]):T[];

@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {search,norm} from './search.mjs';
+const d=JSON.parse(fs.readFileSync('data.json','utf8'));const terms=new Map(d.terms.map(t=>[t.id,t]));const f=t=>[t.ko,t.pronunciation,t.ja,t.romaji,...(t.aliases??[])];const kf=k=>[...f(k),...k.termIds.flatMap(id=>f(terms.get(id)))];
+for(const q of ['6교','六敎','六教','rok kyo','팔꿈치굳혀던지기'])assert(search(d.terms,q,f).some(x=>x.id==='T06'),q);
+for(const q of ['정면타 1교','쇼멘우치 잇쿄','正面打ち 一教','shomenuchi ikkyo','정면타 Ikkyō'])assert(search(d.kata,q,kf).some(x=>x.canonicalId==='정면타-1교'),q);
+for(const q of ['morotedori','모로테도리','諸手取り','katate ryotedori'])assert(search(d.terms,q,f).some(x=>x.id==='A02'),q);
+assert.equal(search(d.terms,'검 상대연습',f).filter(x=>['W05','W06'].includes(x.id)).length,2);assert.equal(search(d.terms,'6교',f).filter(x=>x.id==='T06').length,1);assert.equal(search(d.kata,'',kf).length,97);assert.equal(search(d.kata,'zzzz-no-match',kf).length,0);assert.equal(norm('Ryōtedori'),norm('ryotedori'));assert.equal(search(d.kata,'정면타 1교',kf)[0].canonicalId,'정면타-1교');console.log('PASS | search PoC assertions');
